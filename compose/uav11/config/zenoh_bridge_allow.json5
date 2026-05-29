@@ -1,0 +1,14 @@
+{
+  plugins: {
+    ros2dds: {
+      allow: {
+        publishers: [".*/diagnostics"],
+        subscribers: [".*/diagnostics"],
+        service_servers: [],
+        service_clients: [],
+        action_servers: [],
+        action_clients: []
+      }
+    }
+  }
+}

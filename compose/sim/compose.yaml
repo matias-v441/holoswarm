@@ -1,0 +1,30 @@
+volumes:
+
+  workspace:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: ${WORKSPACE_DIR}
+  
+x-mrs-base: &mrs_base
+  image: mrs_mission_scheduler:${MRS_UAV_SYSTEM_VERSION}
+  ipc: host
+  privileged: true
+  working_dir: /etc/docker/workspace
+  volumes:
+    - workspace:/etc/docker/workspace
+  env_file:
+    - ${SETUP_ENV_FILE:-stack.env}
+  network_mode: host
+
+services:
+
+  bridge:
+    <<: *mrs_base
+    command: bash -c "zenoh-bridge-ros2dds"
+
+  simulator: 
+    <<: *mrs_base
+    command: bash -c "ros2 launch mrs_multirotor_simulator multirotor_simulator.launch.py
+      custom_config:=${CONFIG_DIR}/simulator.yaml"

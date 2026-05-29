@@ -1,0 +1,43 @@
+volumes:
+
+  workspace:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: ${WORKSPACE_DIR}
+  
+x-mrs-base: &mrs_base
+  image: mrs_mission_scheduler:stable
+  ipc: host
+  privileged: true
+  working_dir: /etc/docker/workspace
+  volumes:
+    - workspace:/etc/docker/workspace
+  env_file:
+    - ${SETUP_ENV_FILE:-stack.env}
+
+
+services:
+   
+  bridge:
+    <<: *mrs_base
+    network_mode: host
+    command: bash -c "zenoh-bridge-ros2dds -e ${BRIDGE_TARGET}"
+
+  rviz:
+    <<: *mrs_base
+    network_mode: host
+    volumes:
+      - workspace:/etc/docker/workspace
+        # we mount the folder below to enable passing GUI to the host
+      - /dev/dri:/dev/dri
+    environment:
+      DISPLAY: $DISPLAY
+    command: bash -c "ros2 run rviz2 rviz2 -d ${CONFIG_DIR}/rviz.rviz --ros-args -p use_sim_time:=true"
+
+  dogtail:
+    image: klaxalk/dogtail:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./_logs:/etc/logs:consistent

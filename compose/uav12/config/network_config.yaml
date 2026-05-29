@@ -1,0 +1,7 @@
+network:
+
+  robot_names: [
+
+    uav11, uav12
+
+  ]

@@ -1,0 +1,75 @@
+volumes:
+
+  workspace:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: ${WORKSPACE_DIR}
+
+networks:
+
+  mrs_sim_net:
+    external: true
+
+  
+x-mrs-base: &mrs_base
+  image: mrs_mission_scheduler:${MRS_UAV_SYSTEM_VERSION}
+  ipc: host
+  privileged: true
+  working_dir: /etc/docker/workspace
+  volumes:
+    - workspace:/etc/docker/workspace
+  env_file:
+    - ${SETUP_ENV_FILE:-stack.env}
+
+
+x-runtime-depends: &runtime_depends 
+  config_builder:
+    condition: service_completed_successfully
+
+services:
+  
+  config_builder:
+    <<: *mrs_base
+    command: >
+      bash -c 'export BUILD_CONFIGS=${BUILD_CONFIGS};
+      if [[ "$${BUILD_CONFIGS,,}" =~ ^(true|1|yes|on)$ ]]; then
+        echo "Building configs...";
+        python3 scripts/merge_configs.py ${CONFIG_BASE_DIR} ${CONFIG_OVERRIDE_DIR};
+        echo "Configs built";
+      else
+        echo "Configs have not been built (BUILD_CONFIGS=$${BUILD_CONFIGS})";
+      fi'
+
+  bridge:
+    <<: *mrs_base
+    depends_on: *runtime_depends
+    networks:
+      mrs_sim_net:
+        ipv4_address: 192.168.69.101
+        aliases:
+          - ground
+    ports:
+      - "17447:7447"
+    command: bash -c "zenoh-bridge-ros2dds -e ${BRIDGE_TARGET}"
+
+  mission_scheduler:
+    <<: *mrs_base
+    depends_on: *runtime_depends
+    network_mode: service:bridge
+    command: >
+      bash -c ". install/setup.bash && ros2 launch mrs_mission_scheduler mrs_mission_scheduler.launch.py custom_config:=${CONFIG_DIR}/mission_scheduler.yaml"
+
+  mission_scheduler_monitoring:
+    <<: *mrs_base
+    depends_on: *runtime_depends
+    network_mode: service:bridge
+    command: >
+      bash -c ". install/setup.bash && src/mrs_examples/mrs_mission_scheduler_monitoring_example.py"
+
+  dogtail:
+    image: klaxalk/dogtail:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./_logs:/etc/logs:consistent

@@ -1,0 +1,30 @@
+frames:
+  fcu:
+    publish_tf: true
+
+uav_names: [
+  "uav11",
+  "uav12",
+]
+
+uav11:
+  type: "x500"
+  spawn:
+    x: 0.0
+    y: 0.0
+    z: 2.0
+    heading: 0.0
+
+uav12:
+  type: "x500"
+  spawn:
+    x: 10.0
+    y: 0.0
+    z: 2.0
+    heading: 0.0
+
+dynamic:
+  realtime_factor: 1.0 # [-]
+
+individual_takeoff_platform:
+  enabled: false

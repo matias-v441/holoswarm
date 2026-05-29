@@ -1,0 +1,8 @@
+[submodule "src/holoswarm_fleet_manager"]
+	path = src/holoswarm_fleet_manager
+	url = git@github.com:fnekovar/holoswarm_fleet_manager.git
+	branch = ros2
+[submodule "src/holoswarm_mission_handler"]
+	path = src/holoswarm_mission_handler
+	url = git@github.com:fnekovar/holoswarm_mission_handler.git
+	branch = ros2
