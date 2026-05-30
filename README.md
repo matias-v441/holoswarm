@@ -4,7 +4,12 @@
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/ctu-mrs/mrs_docker/master/install/install_docker_ubuntu.sh
 ```
-2. Build the image of dependencies locally `images/iroc-build-env/build.sh`.
+2. Get the build environment with iroc packages:
+```bash
+docker pull matbii/iroc-build-env:dev
+#-- or --
+./images/iroc-build-env/build.sh
+```
 3. Clone and build holoswarm: 
 ```bash
 git submodule update --init --recursive
