@@ -3,7 +3,7 @@ set -e
 
 SESSION="${1:-}"
 
-CONTAINER="${2:-bridge}"
+CONTAINER="${2:-core}"
 
 if [ -z "$SESSION" ]; then
   echo "Usage: $0 <container_name_or_id>"

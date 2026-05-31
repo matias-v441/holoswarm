@@ -1,0 +1,33 @@
+/**/task_manager:
+  ros__parameters:
+    tasks: [
+      "goto",
+      "goto_action",
+      "path_action",
+    ]
+
+    goto:
+      task_name: "goto"
+      topic: "control_manager/goto"
+      msg_interface: "mrs_msgs.srv.Vec4"
+      blocking: True
+      cancel_on_stop: True
+      reentrant: False
+
+    goto_action:
+      task_name: "goto_action"
+      topic: "action_manager/goto"
+      msg_interface: "mrs_action_msgs.action.Goto"
+      blocking: True
+      cancel_on_stop: True
+      reentrant: False
+
+    path_action:
+      task_name: "path_action"
+      topic: "action_manager/path"
+      msg_interface: "mrs_action_msgs.action.Path"
+      blocking: True
+      cancel_on_stop: True
+      reentrant: False
+
+    enable_task_servers: False

@@ -31,34 +31,17 @@ services:
       bash -c 'export BUILD_CONFIGS=${BUILD_CONFIGS};
       if [[ "$${BUILD_CONFIGS,,}" =~ ^(true|1|yes|on)$ ]]; then
         echo "Building configs...";
-        python3 scripts/merge_configs.py ${CONFIG_BASE_DIR} ${CONFIG_OVERRIDE_DIR};
+        python3 scripts/merge_configs.py ${CONFIG_BASE_DIR} ${CONFIG_OVERRIDE_DIR} ${CONFIG_DIR};
         echo "Configs built";
       else
         echo "Configs have not been built (BUILD_CONFIGS=$${BUILD_CONFIGS})";
       fi'
 
-  # bridge:
-  #   <<: *mrs_base
-  #   depends_on: *runtime_depends
-  #   #command: bash -c "zenoh-bridge-ros2dds -c ${CONFIG_DIR}/zenoh_bridge_allow.json5 -e ${BRIDGE_TARGET}"
-  #   command: bash -c "zenoh-bridge-ros2dds"
-
-  # simulator: 
-  #   <<: *mrs_base
-  #   command: bash -c "ros2 launch mrs_multirotor_simulator multirotor_simulator.launch.py
-  #     custom_config:=${CONFIG_DIR}/simulator.yaml"
-
-  mission_scheduler:
+  fleet_manager:
     <<: *mrs_base
     depends_on: *runtime_depends
     command: >
-      bash -c ". install/setup.bash && ros2 launch mrs_mission_scheduler mrs_mission_scheduler.launch.py custom_config:=${CONFIG_DIR}/mission_scheduler.yaml"
-
-  mission_scheduler_monitoring:
-    <<: *mrs_base
-    depends_on: *runtime_depends
-    command: >
-      bash -c ". install/setup.bash && src/mrs_examples/mrs_mission_scheduler_monitoring_example.py"
+      bash -c ". install/setup.bash && ros2 launch iroc_fleet_manager iroc_fleet_manager.launch.py custom_config:=${CONFIG_DIR}/network_config.yaml"
 
   dogtail:
     image: klaxalk/dogtail:latest

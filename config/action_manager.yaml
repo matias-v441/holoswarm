@@ -1,0 +1,4 @@
+/**/action_manager:
+  ros__parameters:
+    mode: "path"
+    update_interval: 1.
