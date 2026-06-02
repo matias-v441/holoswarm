@@ -33,8 +33,37 @@ RUN pip3 install --break-system-packages --no-cache-dir \
 WORKDIR /etc/docker/workspace
 
 # IROC dependencies
-RUN mkdir -p src \
-  && git clone --branch ros2_system_info https://github.com/ctu-mrs/mrs_msgs.git src/mrs_msgs \
-  && git clone --branch ros2 https://github.com/fly4future/mrs_lib.git src/mrs_lib \
-  && git clone --branch ros2 https://github.com/ctu-mrs/mrs_robot_diagnostics.git src/mrs_robot_diagnostics \
-  && git clone --branch master https://github.com/fly4future/iroc_common.git src/iroc_common
+  
+RUN git clone --branch feat/system_info https://github.com/fly4future/mrs_msgs.git src/mrs_msgs \
+  && cd src/mrs_msgs \
+  && git checkout 5cfcaec
+
+RUN . /opt/ros/jazzy/setup.sh \
+ && colcon build --symlink-install --packages-select mrs_msgs \
+ && . install/setup.bash
+
+RUN git clone --branch ros2 https://github.com/ctu-mrs/mrs_lib.git src/mrs_lib \
+  && cd src/mrs_lib \
+  && git checkout 0fd8b22 
+
+RUN . /opt/ros/jazzy/setup.sh \
+ && colcon build --symlink-install --packages-select mrs_lib \
+ && . install/setup.bash
+
+RUN git clone --branch ros2 https://github.com/fly4future/mrs_robot_diagnostics.git src/mrs_robot_diagnostics \
+  && cd src/mrs_robot_diagnostics \
+  && git checkout 5a7b1ea
+
+RUN . /opt/ros/jazzy/setup.sh \
+ && colcon build --symlink-install --packages-select mrs_robot_diagnostics \
+ && . install/setup.bash
+
+# IROC
+
+RUN git clone --branch master https://github.com/fly4future/iroc_common.git src/iroc_common \
+  && cd src/iroc_common \
+  && git checkout 19e8e3e
+  
+RUN . /opt/ros/jazzy/setup.sh \
+ && colcon build --symlink-install --packages-select iroc_common \
+ && . install/setup.bash

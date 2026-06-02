@@ -9,10 +9,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/ctu-mrs/mrs_docker/master/in
 docker pull matbii/iroc-build-env:dev
 #-- or --
 ./images/iroc-build-env/build.sh
+# Then in compose/**/stack.env files: IROC_DEV_IMAGE=iroc-build-env:dev 
 ```
 3. Clone and build holoswarm: 
 ```bash
-git submodule update --init --recursive
+git submodule update --init --recursive --remote
 ./compose/build.sh
 ```
 ## Usage

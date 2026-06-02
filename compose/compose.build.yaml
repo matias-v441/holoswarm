@@ -8,7 +8,7 @@ volumes:
       device: ../
 
 x-mrs-base: &mrs_base
-  image: iroc-build-env:dev
+  image: ${IROC_DEV_IMAGE:-iroc-build-env:dev}
   privileged: true
   working_dir: /etc/docker/workspace
   volumes:

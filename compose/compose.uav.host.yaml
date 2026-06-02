@@ -8,7 +8,7 @@ volumes:
       device: ${WORKSPACE_DIR}
   
 x-mrs-base: &mrs_base
-  image: mrs_mission_scheduler:${MRS_UAV_SYSTEM_VERSION}
+  image: ${IROC_DEV_IMAGE:-iroc-build-env:dev}
   ipc: host
   privileged: true
   working_dir: /etc/docker/workspace
@@ -57,10 +57,10 @@ services:
     command: >
       bash -c "ros2 launch mrs_uav_autostart automatic_start.launch.py custom_config:=${CONFIG_DIR}/automatic_start.yaml"
 
-  takeoff:
-    <<: *mrs_base
-    depends_on: *runtime_depends
-    command:  bash -c "waitForCore && ./scripts/takeoff.sh ${UAV_NAME}"
+  # takeoff:
+  #   <<: *mrs_base
+  #   depends_on: *runtime_depends
+  #   command:  bash -c "waitForCore && ./scripts/takeoff.sh ${UAV_NAME}"
 
   mission_handler:
     <<: *mrs_base
