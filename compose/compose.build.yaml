@@ -18,4 +18,4 @@ services:
 
   builder: 
     <<: *mrs_base
-    command: bash -c "colcon build --symlink-install --packages-select iroc_mission_handler iroc_fleet_manager"
+    command: bash -c ". ../iroc/install/setup.bash && colcon build --symlink-install --packages-select iroc_mission_handler iroc_fleet_manager"

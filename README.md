@@ -1,8 +1,8 @@
 # Holoswarm setup
 ## Build
-1. Make sure to have docker: 
+1. Install docker: 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/ctu-mrs/mrs_docker/master/install/install_docker_ubuntu.sh
+bash <(curl -fsSL https://raw.githubusercontent.com/ctu-mrs/mrs_docker/master/install/install_docker_ubuntu.sh)
 ```
 2. Get the build environment with iroc packages:
 ```bash
@@ -14,7 +14,7 @@ docker pull matbii/iroc-build-env:dev
 3. Clone and build holoswarm: 
 ```bash
 git submodule update --init --recursive --remote
-./compose/build.sh
+./compose/build.sh matbii/iroc-build-env:dev
 ```
 ## Usage
 ```bash
