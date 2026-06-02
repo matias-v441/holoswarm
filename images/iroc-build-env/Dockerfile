@@ -30,7 +30,9 @@ RUN pip3 install --break-system-packages --no-cache-dir \
     omegaconf \
     utm
 
-WORKDIR /etc/docker/iroc
+ENV IROC_WORKSPACE=/etc/docker/iroc
+
+WORKDIR ${IROC_WORKSPACE}
 
 # IROC dependencies
   
@@ -65,3 +67,7 @@ RUN git clone --branch master https://github.com/fly4future/iroc_common.git src/
 RUN . /opt/ros/jazzy/setup.sh \
  && . ./install/setup.bash \
  && colcon build --symlink-install --packages-select iroc_common
+
+ENTRYPOINT ["/bin/bash", "-c", ". /opt/ros/jazzy/setup.sh && . ${IROC_WORKSPACE}/install/setup.bash && exec \"$@\"", "--"]
+
+CMD ["bash"]

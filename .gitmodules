@@ -6,3 +6,6 @@
 	path = src/holoswarm_mission_handler
 	url = git@github.com:fnekovar/holoswarm_mission_handler.git
 	branch = ros2
+[submodule "src/iroc_bridge"]
+	path = src/iroc_bridge
+	url = git@github.com:fly4future/iroc_bridge.git

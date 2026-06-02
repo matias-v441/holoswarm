@@ -1,0 +1,25 @@
+{
+  "name": "iroc",
+  "image": "iroc-build-env:dev",
+  "overrideCommand": true,
+  "workspaceFolder": "/holoswarm",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/holoswarm,type=bind",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.analysis.extraPaths": [
+          "/opt/ros/jazzy/lib/python3.12/site-packages",
+          "/etc/docker/iroc/install/mrs_lib/lib/python3.12/site-packages",
+          "/etc/docker/iroc/install/mrs_msgs/lib/python3.12/site-packages",
+          "/etc/docker/iroc/install/mrs_robot_diagnostics/lib/python3.12/site-packages",
+          "/etc/docker/iroc/install/iroc_common/lib/python3.12/site-packages"
+        ]
+      }
+    }
+  }
+}
