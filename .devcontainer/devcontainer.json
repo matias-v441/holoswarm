@@ -7,6 +7,7 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        "OpenAI.chatgpt",
         "ms-python.python",
         "ms-python.vscode-pylance"
       ],
@@ -17,7 +18,9 @@
           "/etc/docker/iroc/install/mrs_lib/lib/python3.12/site-packages",
           "/etc/docker/iroc/install/mrs_msgs/lib/python3.12/site-packages",
           "/etc/docker/iroc/install/mrs_robot_diagnostics/lib/python3.12/site-packages",
-          "/etc/docker/iroc/install/iroc_common/lib/python3.12/site-packages"
+          "/etc/docker/iroc/install/iroc_common/lib/python3.12/site-packages",
+          "/holoswarm/install/iroc_fleet_manager/lib/python3.12/site-packages",
+          "/holoswarm/install/iroc_mission_handler/lib/python3.12/site-packages"
         ]
       }
     }

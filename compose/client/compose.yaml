@@ -25,6 +25,19 @@ services:
     network_mode: host
     command: bash -c "zenoh-bridge-ros2dds -e ${BRIDGE_TARGET}"
 
+  client:
+    <<: *mrs_base
+    command: bash -c ". install/setup.bash && cd examples && python3 client.py"
+
+  # gui:
+  #   <<: *mrs_base
+  #   volumes:
+  #     - workspace:/etc/docker/workspace
+  #     - /dev/dri:/dev/dri
+  #   environment:
+  #     DISPLAY: $DISPLAY
+  #   command: bash -c "python3 examples/_gui.py"
+
   rviz:
     <<: *mrs_base
     network_mode: host

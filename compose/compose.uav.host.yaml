@@ -57,16 +57,22 @@ services:
     command: >
       bash -c "ros2 launch mrs_uav_autostart automatic_start.launch.py custom_config:=${CONFIG_DIR}/automatic_start.yaml"
 
-  # takeoff:
-  #   <<: *mrs_base
-  #   depends_on: *runtime_depends
-  #   command:  bash -c "waitForCore && ./scripts/takeoff.sh ${UAV_NAME}"
+  takeoff:
+    <<: *mrs_base
+    depends_on: *runtime_depends
+    command:  bash -c "waitForCore && ./scripts/takeoff.sh ${UAV_NAME}"
+
+  robot_diagbostics:
+    <<: *mrs_base
+    depends_on: *runtime_depends
+    command: bash -c "ros2 launch mrs_robot_diagnostics state_monitor.launch.py"
 
   mission_handler:
     <<: *mrs_base
     depends_on: *runtime_depends
     command: >
-      bash -c ". install/setup.bash && ros2 launch iroc_fleet_manager iroc_fleet_manager.launch.py network_config:=${CONFIG_DIR}/network_config.yaml"
+      bash -c ". install/setup.bash && ros2 launch iroc_mission_handler mission_handler.launch.py \
+       network_config:=${CONFIG_DIR}/network_config.yaml"
 
   dogtail:
     image: klaxalk/dogtail:latest

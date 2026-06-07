@@ -10,25 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN sudo apt-get update \
   && sudo apt-get install -y --no-install-recommends \
     git \
-    python3-pip \
-    ros-jazzy-rosbridge-suite \
   && sudo rm -rf /var/lib/apt/lists/*
-
-RUN curl -L https://download.eclipse.org/zenoh/debian-repo/zenoh-public-key | sudo gpg --dearmor --yes --output /etc/apt/keyrings/zenoh-public-key.gpg \
-  && echo "deb [signed-by=/etc/apt/keyrings/zenoh-public-key.gpg] https://download.eclipse.org/zenoh/debian-repo/ /" | sudo tee -a /etc/apt/sources.list > /dev/null \
-  && sudo apt-get update \
-  && sudo apt-get install zenoh-bridge-ros2dds
-
-# TODO: Also download pyproj transformation grids:
-#'https://pyproj4.github.io/pyproj/stable/transformation_grids.html#transformation-grids'
-
-RUN pip3 install --break-system-packages --no-cache-dir \
-    pyproj \
-    networkx \
-    OWSLib \
-    pymongo \
-    omegaconf \
-    utm
 
 ENV IROC_WORKSPACE=/etc/docker/iroc
 
@@ -67,6 +49,29 @@ RUN git clone --branch master https://github.com/fly4future/iroc_common.git src/
 RUN . /opt/ros/jazzy/setup.sh \
  && . ./install/setup.bash \
  && colcon build --symlink-install --packages-select iroc_common
+
+RUN sudo apt-get update \
+  && sudo apt-get install -y --no-install-recommends \
+    python3-pip \
+    ros-jazzy-rosbridge-suite \
+  && sudo rm -rf /var/lib/apt/lists/*
+
+RUN curl -L https://download.eclipse.org/zenoh/debian-repo/zenoh-public-key | sudo gpg --dearmor --yes --output /etc/apt/keyrings/zenoh-public-key.gpg \
+  && echo "deb [signed-by=/etc/apt/keyrings/zenoh-public-key.gpg] https://download.eclipse.org/zenoh/debian-repo/ /" | sudo tee -a /etc/apt/sources.list > /dev/null \
+  && sudo apt-get update \
+  && sudo apt-get install zenoh-bridge-ros2dds
+
+# TODO: Also download pyproj transformation grids:
+#'https://pyproj4.github.io/pyproj/stable/transformation_grids.html#transformation-grids'
+
+RUN pip3 install --break-system-packages --no-cache-dir \
+    pyproj \
+    networkx \
+    OWSLib \
+    pymongo \
+    omegaconf \
+    utm \
+    dearpygui 
 
 ENTRYPOINT ["/bin/bash", "-c", ". /opt/ros/jazzy/setup.sh && . ${IROC_WORKSPACE}/install/setup.bash && exec \"$@\"", "--"]
 
