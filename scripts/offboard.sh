@@ -4,7 +4,7 @@ UAV="${1:-uav1}"
 
 ros2 service call /$UAV/hw_api/arming std_srvs/srv/SetBool '{"data": true}' 
 
-sleep 1.0
+./waitForControlOutput
 
 echo "toggling offboard"
 

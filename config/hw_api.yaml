@@ -7,7 +7,7 @@ plugin:
     utm_y: 5467963
     amsl: 462.0
   
-  input_timeout: 1.0 # [s]
+  input_timeout: 10.0 # [s]
 
   input_mode:
     actuators:             false

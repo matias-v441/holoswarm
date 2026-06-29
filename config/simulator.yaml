@@ -4,7 +4,7 @@ frames:
 
 uav_names: [
   "uav11",
-  #"uav12",
+  "uav12",
 ]
 
 uav11:

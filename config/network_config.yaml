@@ -12,6 +12,6 @@ network:
 
   robot_names: [
 
-    uav11 #, uav12
+    uav11, uav12
 
   ]

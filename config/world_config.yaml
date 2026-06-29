@@ -6,6 +6,8 @@ mrs_uav_managers:
 
     origin_x: 49.3620031
     origin_y: 14.2603156
+    #origin_x: 47.397743
+    #origin_y: 8.545594
 
   safety_area_manager:
 
