@@ -1,3 +1,5 @@
+cd "$(dirname "$0")"
+
 echo "arming"
 
 UAV="${1:-uav1}"
