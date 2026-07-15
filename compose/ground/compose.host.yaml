@@ -36,6 +36,15 @@ services:
         echo "Configs have not been built (BUILD_CONFIGS=$${BUILD_CONFIGS})";
       fi'
 
+  # zenoh_bridge:
+  #   <<: *mrs_base
+  #   command: >
+  #     bash -c "zenoh-bridge-ros2dds -e tcp/192.168.69.181:7447"
+
+  zenoh:
+    <<: *mrs_base
+    command: bash -c 'export ZENOH_ROUTER_CONFIG_URI=${CONFIG_DIR}/zenoh/pc_router.json5; ros2 run rmw_zenoh_cpp rmw_zenohd'
+
   fleet_manager:
     <<: *mrs_base
     depends_on: *runtime_depends
